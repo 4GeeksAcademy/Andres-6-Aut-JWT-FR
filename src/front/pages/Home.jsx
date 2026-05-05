@@ -1,52 +1,33 @@
-import React, { useEffect } from "react"
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
-import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import React from "react";
+import { Link } from "react-router-dom";
 
 export const Home = () => {
+    return (
+        <div className="container mt-5">
+            <div className="row justify-content-center">
+                <div className="col-12 col-md-8 text-center">
+                    <h1 className="mb-4">Autenticación JWT con Flask y React</h1>
 
-	const { store, dispatch } = useGlobalReducer()
+                    <p className="lead">
+                        Proyecto funcional con registro, inicio de sesión,
+                        ruta privada, validación de token y cierre de sesión.
+                    </p>
 
-	const loadMessage = async () => {
-		try {
-			const backendUrl = import.meta.env.VITE_BACKEND_URL
+                    <div className="mt-4">
+                        <Link to="/signup" className="btn btn-primary me-2">
+                            Crear cuenta
+                        </Link>
 
-			if (!backendUrl) throw new Error("VITE_BACKEND_URL is not defined in .env file")
+                        <Link to="/login" className="btn btn-success me-2">
+                            Iniciar sesión
+                        </Link>
 
-			const response = await fetch(backendUrl + "/api/hello")
-			const data = await response.json()
-
-			if (response.ok) dispatch({ type: "set_hello", payload: data.message })
-
-			return data
-
-		} catch (error) {
-			if (error.message) throw new Error(
-				`Could not fetch the message from the backend.
-				Please check if the backend is running and the backend port is public.`
-			);
-		}
-
-	}
-
-	useEffect(() => {
-		loadMessage()
-	}, [])
-
-	return (
-		<div className="text-center mt-5">
-			<h1 className="display-4">Hello Rigo!!</h1>
-			<p className="lead">
-				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
-			</p>
-			<div className="alert alert-info">
-				{store.message ? (
-					<span>{store.message}</span>
-				) : (
-					<span className="text-danger">
-						Loading message from the backend (make sure your python 🐍 backend is running)...
-					</span>
-				)}
-			</div>
-		</div>
-	);
-}; 
+                        <Link to="/private" className="btn btn-dark">
+                            Página privada
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
