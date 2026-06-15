@@ -7,7 +7,7 @@ export const Login = () => {
 	const [password, setPassword] = useState("");
 	const [message, setMessage] = useState("");
 
-	const backendUrl = import.meta.env.VITE_BACKEND_URL;
+	const backendUrl = import.meta.env.VITE_BACKEND_URL || window.location.origin;
 
 	const handleSubmit = async (event) => {
 		event.preventDefault();

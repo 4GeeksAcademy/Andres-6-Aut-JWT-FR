@@ -6,7 +6,7 @@ export const Private = () => {
 	const [user, setUser] = useState(null);
 	const [message, setMessage] = useState("Validando usuario...");
 
-	const backendUrl = import.meta.env.VITE_BACKEND_URL;
+	const backendUrl = import.meta.env.VITE_BACKEND_URL || window.location.origin;
 
 	useEffect(() => {
 		const validateToken = async () => {

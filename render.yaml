@@ -18,7 +18,7 @@ services:
           - key: FLASK_DEBUG # Imported from Heroku app
             value: 0
           - key: FLASK_APP_KEY # Imported from Heroku app
-            value: "any key works"
+            value: "change-this-render-jwt-secret-key-before-production"
           - key: PYTHON_VERSION
             value: 3.10.6
           - key: DATABASE_URL # Render PostgreSQL database
